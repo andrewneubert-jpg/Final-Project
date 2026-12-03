@@ -1,0 +1,37 @@
+------ Notes for Final Project --- DUE 12/18 --- 15 days as of 12/3 ...
+
+Idea: take insperation from dungeon room HW, will go theough "dungeon" and encounter different monsters and fight and kill them.
+
+
+[-------- REQUIREMENTS -----------------------------------------------------------------------------
+You need to do something that was not explicitly walked through in class.
+-- finding a new library to use is accaptable -- use colored text --
+
+
+use of malloc to create some list of structures (either linked list or a dynamically allocated array that can expand.)
+-- make a 1d array that serves as a "track" that the player goes through --
+
+
+using a makefile to link and compile all of your files
+-- easy -- implies that I need to split my code across files <--- remember this
+
+
+Using the memory address location of the pointer to assign a value at that memory location.
+-- ex: int x = 5; int *y = 10; <--- use this property at least once
+
+
+Looping through an array by incrementing/de-incremantin a pointer. 
+-- looking through a list buy making an array pointer ++ to make it move--
+
+
+Hanfeling the freeing of memory
+-- dont have memory leaks --
+
+
+reading/ writing to files
+-- have it store score and other info on a made file and then read it off--
+
+
+github repository to hold project
+--done--
+ 
