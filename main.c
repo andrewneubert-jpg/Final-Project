@@ -3,6 +3,9 @@
 #include <stdlib.h>
 #include <time.h>
 
+
+
+//[--------------------------------------------------------------------------------this makes the dungeon---------->
 typedef struct Room{ //making the structure
         char name[100];//probably gave a little bit more space than I need
         char id[50];
@@ -56,7 +59,7 @@ Room* roomMaker(char *lineB, int sizeLineB, FILE *lineP,Room *room, int count){ 
 
                 }
         }
-        return room;
+	return room;
 
 }
 
@@ -73,16 +76,33 @@ Room* dungeonMaker(Room *dungeonRoom, Room *room, int roomCount, int numMake){ /
                         dungeonRoom[count].west = &dungeonRoom[count-1];// assigns east and west linking and prints the info as proof
                         dungeonRoom[count-1].east = &dungeonRoom[count];
                         //printf("right of %s: %s\n", dungeonRoom[count-1].name,dungeonRoom[count-1].east->name);
-                        printf("\ndungeon room %d: %s\n",count,dungeonRoom[count].name);
+                        printf("\ndungeon room %d: %s\n",count+1,dungeonRoom[count].name);
                         //printf("left of %s: %s\n", dungeonRoom[count].name,dungeonRoom[count].west->name);
                 }
                 else{
                         printf("dungeon room %d: %s <------ starting room\n",count,dungeonRoom[count].name);//I wanted it to print something slightly different for the first room (marking the first room)
                 }
         }
+	printf("\n");
         return dungeonRoom;
 
 }
+
+//<-------------------------------------------------------------------------------------------------------last of dungeon making functions]
+
+
+typedef struct Enemy{
+	char name[100];
+	char odds[4][20];
+	
+}  Enemy;
+
+
+
+
+
+
+
 
 int main(int numFile, char **fileName){ //take in input from terminal
 
@@ -103,9 +123,27 @@ int main(int numFile, char **fileName){ //take in input from terminal
 	
 
 
+	//go to a room
+	printf("you are in %s\n\n",dungeonRoom[0].name);
+	//fight a guy in it
+	int enemyCount = 1;
+	Enemy *enemy;
+	enemy = malloc(sizeof(Enemy)*enemyCount);
 
+	strcpy(enemy[0].name,"Bob");
+	printf("oh! %s is there\nhi %s! \nyou're gonna have to kill %s you evil evil person\n\n",enemy[0].name,enemy[0].name,enemy[0].name);
+	strcpy(enemy[0].odds[0],"rock");
+	strcpy(enemy[0].odds[1],"rock");	
+	strcpy(enemy[0].odds[2],"paper");
+	strcpy(enemy[0].odds[3],"scisors");
+	
+	printf("%s is charging up for an attack\nWhat is your move?\n\n ROCK -- PAPER -- SCISSORS",enemy[0].name);
+	char buffer[50];
+	fgets(buffer,sizeof(buffer),stdin);
+	printf("you typed %s", buffer);
+	
 
-
+	
 
 
 
