@@ -98,9 +98,45 @@ typedef struct Enemy{
 }  Enemy;
 
 
+char playerChoice(char pick){
+	printf("ROCK--PAPER--SCISSORS: ");
+	char buffer[50];
+        fgets(buffer,sizeof(buffer),stdin);
+        char letter = buffer[0];
 
+	if(letter == 'r' || letter == 'R'){
+		pick = 'r';
+                printf("you picked rock\n");
+		return pick;
+        }
+        else if(letter == 'p' || letter == 'P'){
+                pick = 'p';
+                printf("you picked paper\n");
+		return pick;
+        }
+        else if(letter == 's' || letter == 'S'){
+                pick = 's';
+                printf("you picked scissors\n");
+		return pick;
+        }
+        else{
+		printf("\n\ninvalid input, try again\n");
+		playerChoice(pick);
+        }
+}
 
+char enemyChoice(char enemyPick, char odds[4][20]){
+	int pick = rand()%4;
+	enemyPick = odds[pick][0];
+	if(enemyPick == 'r') printf("enemy picked: rock\n");
+	if(enemyPick == 'p') printf("enemy picked: paper\n");
+	if(enemyPick == 's') printf("enemy picked: scissors\n");
+	return enemyPick;
+}
 
+char battle(char pChoice,char eChoice){
+	if
+}
 
 
 
@@ -110,7 +146,7 @@ int main(int numFile, char **fileName){ //take in input from terminal
         int roomCount = 0;
         char lineB[900];
         roomCount = roomCounter(roomCount,lineB,lineP,sizeof(lineB)); //counts how many rooms are there
-        rewind(lineP); //resets file line pointer, below is initial values
+        rewind(lineP); //`resets file line pointer, below is initial values
         Room *room;
         room = malloc(sizeof(Room)*(roomCount)); //gives size of array based off of how may rooms will be made
         int count  = -1;
@@ -121,7 +157,7 @@ int main(int numFile, char **fileName){ //take in input from terminal
         dungeonRoom = dungeonMaker(dungeonRoom, room, roomCount, numMake); //makes dungeon
         fclose(lineP);//closes file --------------------------------------------------------------------------------------------]
 	
-
+	srand(time(NULL));
 
 	//go to a room
 	printf("you are in %s\n\n",dungeonRoom[0].name);
@@ -132,17 +168,25 @@ int main(int numFile, char **fileName){ //take in input from terminal
 
 	strcpy(enemy[0].name,"Bob");
 	printf("oh! %s is there\nhi %s! \nyou're gonna have to kill %s you evil evil person\n\n",enemy[0].name,enemy[0].name,enemy[0].name);
-	strcpy(enemy[0].odds[0],"rock");
-	strcpy(enemy[0].odds[1],"rock");	
-	strcpy(enemy[0].odds[2],"paper");
-	strcpy(enemy[0].odds[3],"scisors");
+	strcpy(enemy[0].odds[0],"r");
+	strcpy(enemy[0].odds[1],"r");	
+	strcpy(enemy[0].odds[2],"p");
+	strcpy(enemy[0].odds[3],"s");
 	
-	printf("%s is charging up for an attack\nWhat is your move?\n\n ROCK -- PAPER -- SCISSORS",enemy[0].name);
-	char buffer[50];
-	fgets(buffer,sizeof(buffer),stdin);
-	printf("you typed %s", buffer);
+	printf("%s is charging up for an attack\nWhat is your move?\n",enemy[0].name);
 	
-
+	//for(int count = 0; count < 10; count++){	
+	char playerPick = playerChoice(playerPick);
+	char enemyPick = enemyChoice(enemyPick,enemy[0].odds);
+	//}
+	char result = battle(playerPick,enemyPick);
+///inclomplet
+	else if(result = 'w'){
+		printf("congrats you won!\n");
+	}
+	else if(result = 'l'){
+		printf("wrong choice, you lost\n");
+	}
 	
 
 
