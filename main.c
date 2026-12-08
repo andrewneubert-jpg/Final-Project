@@ -97,6 +97,16 @@ typedef struct Enemy{
 	
 }  Enemy;
 
+int enemyCounter(int enemyCount, char *lineEB, FILE *lineEP, int sizeLineEB){
+        while(fgets(lineEB,sizeLineEB,lineEP) != NULL){ 
+                char splitBy[] = ":";
+                char *tok = strtok(lineEB,splitBy); 
+                        if(strcmp("Enemy Name",tok)==0){
+                                enemyCount++;
+                        }
+        }
+        return enemyCount;
+}
 
 char playerChoice(char pick){
 	printf("ROCK--PAPER--SCISSORS: ");
@@ -152,8 +162,8 @@ char rps(char pChoice,char eChoice){
 	}
 }
 
-void battle(Enemy *enemy){
-	printf("oh! %s is there\nhi %s! \nyou're gonna have to kill %s you evil evil person\n",enemy[0].name,enemy[0].name,enemy[0].name);
+char battle(Enemy *enemy){
+	printf("\noh! %s is there\nhi %s! \nyou're gonna have to kill %s you evil evil person\n\n",enemy[0].name,enemy[0].name,enemy[0].name);
 	char gameOn = 't';
 	int pScore = 0;
 	int eScore = 0;
@@ -165,27 +175,27 @@ void battle(Enemy *enemy){
         	char result = rps(playerPick,enemyPick);
 
         	if(result == 'd'){
-          	      printf("draw :(\n\n");
-		      printf("--SCORE--\nyou: %d | enemy: %d\n\n\n\n",pScore,eScore);
+          	      	printf("draw :(\n\n");
+		      	printf("- - - - - - - - - \n--SCORE--\nyou: %d | enemy: %d\n- - - - - - - - - \n",pScore,eScore);
        		 }
         	else if(result == 'w'){
-          	      printf("congrats you won!\n\n");
-		      pScore++;
-		      printf("--SCORE--\nyou: %d | enemy: %d\n\n\n\n",pScore,eScore);
+          	      	printf("good hit\n\n");
+		     	pScore++;
+			printf("- - - - - - - - - \n--SCORE--\nyou: %d | enemy: %d\n- - - - - - - - - \n",pScore,eScore);
         	}
         	else if(result == 'l'){
-           	     printf("wrong choice, you lost\n\n");
-		     eScore++;
-		     printf("--SCORE--\nyou %d | enemy: %d\n\n\n\n",pScore,eScore);
+			printf("wrong choice\n\n");
+			eScore++;
+			printf("- - - - - - - - - \n--SCORE--\nyou: %d | enemy: %d\n- - - - - - - - - \n",pScore,eScore);
         	}
 
 		if(pScore == 2){
-			printf("you win for real this time\n");
-			gameOn = 'f';
+			printf("        -\n        -\n        -\n- - - - - - - - - \nyou survived the fight....\n");
+			return 'w';
 		}
 		if(eScore == 2){
 			printf("you died....\n");
-			gameOn = 'f';
+			return 'l';
 		}
 	}
 }
@@ -193,24 +203,27 @@ void battle(Enemy *enemy){
 char scene(Room *dungeonRoom,int dungeonCount, Enemy *enemy, int enemyCount){
 	Room *currentRoom = dungeonRoom;
        	for(int count = 0; count < dungeonCount; count++){
-		printf("you are in %s\n",currentRoom->name);
+		printf("you are on floor %d, %s\n",count+1,currentRoom->name);
+		printf("%s",dungeonRoom[count].description);
 		char result = battle(enemy);
+		
 		if(result == 'w'){
-		currentRoom++;
+			currentRoom++;
+			printf("you killed %s, on to the next floor\n- - - - - - - - - \n\n",enemy[0].name);	
 		}
 		else if(result == 'l'){
-		printf("you died...")
-		return 'l';
+			printf("you died...\n");
+			return 'l';
 		}
 	}
-	printf("you lived");
+	printf("you beat the dungeon, congrats");
 	return 'w';
 }
 
 
-int main(int numFile, char **fileName){ //take in input from terminal
+int main(){ 
 
-        FILE *lineP = fopen(fileName[1],"r"); //[---------------------------------------------------------------sets up dungeon 
+        FILE *lineP = fopen("text.txt","r"); //[---------------------------------------------------------------sets up dungeon 
         int roomCount = 0;
         char lineB[900];
         roomCount = roomCounter(roomCount,lineB,lineP,sizeof(lineB)); //counts how many rooms are there
@@ -228,8 +241,12 @@ int main(int numFile, char **fileName){ //take in input from terminal
 	
 	srand(time(NULL));
 
-	
-	int enemyCount = 1;
+	FILE *lineEP = fopen("enemy.txt","r");	
+	int enemyCount = 0;
+	char lineEB[900];
+	enemyCount = enemyCounter(enemyCount,lineEB,lineEP,sizeof(lineEB));
+	printf("------------------------------------------enemy count is %d\n",enemyCount);
+
 	Enemy *enemy;
 	enemy = malloc(sizeof(Enemy)*enemyCount);
 	strcpy(enemy[0].name,"Bob");
