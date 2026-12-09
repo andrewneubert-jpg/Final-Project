@@ -107,6 +107,18 @@ int enemyCounter(int enemyCount, char *lineEB, FILE *lineEP, int sizeLineEB){
         }
         return enemyCount;
 }
+//not done
+Enemy* enemyMaker(char *lineEB, int sizeLineEB, FILE *lineEP,Enemy *enemy, int count){
+	while(fgets(lineEB,sizeLineEB,lineEP) != NULL){
+		char splitBy[] = ':';
+		char *tok = strtok(lineEB,splitBy);
+		
+		if(strcm("Enemy Name",tok)==0){
+		}
+		
+	}
+}
+
 
 char playerChoice(char pick){
 	printf("ROCK--PAPER--SCISSORS: ");
@@ -204,7 +216,7 @@ char scene(Room *dungeonRoom,int dungeonCount, Enemy *enemy, int enemyCount){
 	Room *currentRoom = dungeonRoom;
        	for(int count = 0; count < dungeonCount; count++){
 		printf("you are on floor %d, %s\n",count+1,currentRoom->name);
-		printf("%s",dungeonRoom[count].description);
+		printf("%s\n",dungeonRoom[count].description);
 		char result = battle(enemy);
 		
 		if(result == 'w'){
@@ -247,11 +259,14 @@ int main(){
 	enemyCount = enemyCounter(enemyCount,lineEB,lineEP,sizeof(lineEB));
 	printf("------------------------------------------enemy count is %d\n",enemyCount);
 
+	rewind(lineEP);
 	Enemy *enemy;
 	enemy = malloc(sizeof(Enemy)*enemyCount);
+	enemy = enemyMaker(lineEB, sizeof(lineEB), lineEP, enemy, int count = -1);//make it instead of copying the room version
+
 	strcpy(enemy[0].name,"Bob");
 
-	strcpy(enemy[0].odds[0],"r");
+	strcpy(enemy[0].odds[0],"r");//make code that reads the text
 	strcpy(enemy[0].odds[1],"r");	
 	strcpy(enemy[0].odds[2],"p");
 	strcpy(enemy[0].odds[3],"s");
