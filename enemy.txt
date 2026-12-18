@@ -1,0 +1,40 @@
+Enemy Name:Bob
+Enemy Intro:oh! Bob is there\nhi Bob! \nyou're gonna have to kill Bob you evil evil person
+1:s
+2:s
+3:r
+4:p
+win:r
+
+Enemy Name:THE EVIL SLIME OF BOMBASTIC PROPORTIONS
+Enemy Intro:you look at your feet\nits not a bird...\nits not a plane...\nIT'S THE EVIL SLIME OF BOMBASTIC PROPORTIONS!!!
+1:r
+2:r
+3:r
+4:r
+win:p
+
+Enemy Name:Even Steven
+Enemy Intro:ok so I dont even know how he got here\n he just kind of showed up\njust fight him and getthis over with
+1:p
+2:p
+3:p
+4:r
+win:p
+
+Enemy Name:A Goat
+Enemy Intro:BAHHHHH!!n\baaaaaaaaaaaaaaahhhhhhhhhHHHHHHHHHhhhhh\n\n...\nBAH!
+1:r
+2:r
+3:s
+4:s
+win:r
+
+Enemy Name:Three Rats in a Trenchcoat
+Enemy Intro:You see a man hunched over you\noh wait a minute\nITS THREE RATS IN A TRENCHCOAT\n\nisnt that so cool and inovative\nI trained them myself
+1:p
+2:p
+3:s
+4:p
+win:s
+
