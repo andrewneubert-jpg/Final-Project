@@ -72,16 +72,16 @@ Room* dungeonMaker(Room *dungeonRoom, Room *room, int roomCount, int numMake){ /
                 strcpy(dungeonRoom[count].id,room[numChoice].id); //copys infor from the random room to the room of the dungeon
                 strcpy(dungeonRoom[count].name,room[numChoice].name);
                 strcpy(dungeonRoom[count].description,room[numChoice].description);
-                if(count != 0){
-                        dungeonRoom[count].west = &dungeonRoom[count-1];// assigns east and west linking and prints the info as proof
-                        dungeonRoom[count-1].east = &dungeonRoom[count];
+                //if(count != 0){
+                  //      dungeonRoom[count].west = &dungeonRoom[count-1];// assigns east and west linking and prints the info as proof
+                    //    dungeonRoom[count-1].east = &dungeonRoom[count];
                         //printf("right of %s: %s\n", dungeonRoom[count-1].name,dungeonRoom[count-1].east->name);
                         //printf("\ndungeon room %d: %s\n",count+1,dungeonRoom[count].name);
                         //printf("left of %s: %s\n", dungeonRoom[count].name,dungeonRoom[count].west->name);
-                }
-                else{
+               // }
+                //else{
                         //printf("dungeon room %d: %s <------ starting room\n",count,dungeonRoom[count].name);//I wanted it to print something slightly different for the first room (marking the first room)
-                }
+                //}
         }
 	printf("\n");
         return dungeonRoom;
@@ -107,21 +107,21 @@ char playerChoice(char pick){
 
 	if(letter == 'r' || letter == 'R'){
 		pick = 'r';
-                printf("*you picked rock\n");
+                printf("*You picked rock\n");
 		return pick;
         }
         else if(letter == 'p' || letter == 'P'){
                 pick = 'p';
-                printf("*you picked paper\n");
+                printf("*You picked paper\n");
 		return pick;
         }
         else if(letter == 's' || letter == 'S'){
                 pick = 's';
-                printf("*you picked scissors\n");
+                printf("*You picked scissors\n");
 		return pick;
         }
         else{
-		printf("\ninvalid input, try again\n");
+		printf("\nInvalid input, try again\n");
 		playerChoice(pick);
         }
 }
@@ -129,9 +129,9 @@ char playerChoice(char pick){
 char enemyChoice(char enemyPick, char odds[4][20]){
 	int pick = rand()%4;
 	enemyPick = odds[pick][0];
-	if(enemyPick == 'r') printf("*enemy picked: rock\n");
-	if(enemyPick == 'p') printf("*enemy picked: paper\n");
-	if(enemyPick == 's') printf("*enemy picked: scissors\n");
+	if(enemyPick == 'r') printf("*Enemy picked: rock\n");
+	if(enemyPick == 'p') printf("*Enemy picked: paper\n");
+	if(enemyPick == 's') printf("*Enemy picked: scissors\n");
 	return enemyPick;
 }
 
@@ -153,40 +153,44 @@ char rps(char pChoice,char eChoice){
 	}
 }
 
-char battle(Enemy *enemy,int pick){
+char battle(Enemy *enemy,int pick,FILE *scoreBoard,int roomNumber){
 
 	printf("...\n%s",enemy[pick].intro);
 	char gameOn = 't';
 	int pScore = 0;
 	int eScore = 0;
+	int moves = 0;
 	while(gameOn == 't'){
 		printf("%s is charging up for an attack\nWhat is your move?\n\n",enemy[pick].name);
 
         	char playerPick = playerChoice(playerPick);
         	char enemyPick = enemyChoice(enemyPick,enemy[pick].odds);
         	char result = rps(playerPick,enemyPick);
+		moves++;
 
         	if(result == 'd'){
-          	      	printf("*draw :(\n\n");
+          	      	printf("*Draw :(\n\n");
 		      	printf("----------------- \n--SCORE--\nyou: %d | enemy: %d\n----------------- \n\n",pScore,eScore);
        		 }
         	else if(result == 'w'){
-          	      	printf("*good hit\n\n");
+          	      	printf("*Good hit\n\n");
 		     	pScore++;
 			printf("----------------- \n--SCORE--\nyou: %d | enemy: %d\n----------------- \n\n",pScore,eScore);
         	}
         	else if(result == 'l'){
-			printf("*wrong choice\n\n");
+			printf("*Wrong choice\n\n");
 			eScore++;
 			printf("----------------- \n--SCORE--\nyou: %d | enemy: %d\n----------------- \n\n",pScore,eScore);
         	}
 
 		if(pScore == 2){
-			printf("----------------------------------------\nyou survived the fight....\n");
+			fprintf(scoreBoard,"Room %d: you killed %s in %d moves\n",roomNumber,enemy[pick].name,moves);
+			printf("----------------------------------------\nYou survived the fight....\n");
 			return 'w';
 		}
 		if(eScore == 2){
-			printf("you died....\n");
+			fprintf(scoreBoard,"Room %d: you got killed by %s\n",roomNumber,enemy[pick].name);
+			printf("You died....\n");
 			return 'l';
 		}
 	}
@@ -199,27 +203,37 @@ int enemyPick(Enemy *enemy,int enemyCount){
 }
 
 
-char scene(Room *dungeonRoom,int dungeonCount, Enemy *enemy, int enemyCount){
+char scene(Room *dungeonRoom,int dungeonCount, Enemy *enemy, int enemyCount,FILE *scoreBoard){
 	Room *currentRoom = dungeonRoom;
        	for(int count = 0; count < dungeonCount; count++){
-		printf("you are on floor %d, %s\n",count+1,currentRoom->name);
+		printf("You are on floor %d, %s\n",count+1,currentRoom->name);
 		printf("%s\n",dungeonRoom[count].description);
 		int pick = enemyPick(enemy,enemyCount);
-		char result = battle(enemy,pick);
+		char result = battle(enemy,pick,scoreBoard,count+1);
 		
 		if(result == 'w'){
 			currentRoom++;
-			printf("you killed %s, on to the next floor\n----------------------------------------\n\n\n\n",enemy[pick].name);	
+			if(count == dungeonCount-1){
+			printf("You killed %s\n----------------------------------------\n",enemy[pick].name);
+			}
+			else{
+			printf("You killed %s, on to the next floor\n----------------------------------------\n\n\n\n",enemy[pick].name);	
+			}
 		}
 		else if(result == 'l'){
-			printf("you died...\n");
+			printf("You died...\n");
 			return 'l';
 		}
 	}
-	printf("you beat the dungeon, congrats\n");
+	printf("You beat the dungeon, congrats\n");
 	return 'w';
 }
 
+void printScore(FILE *scoreLine,char *buffer,int sizeBuffer){
+	while(fgets(buffer,sizeBuffer,scoreLine) != NULL){
+		printf("%s",buffer);
+	}
+}
 
 int main(){ 
 
@@ -230,9 +244,9 @@ int main(){
         rewind(lineP); //resets file line pointer, below is initial values
         Room *room;
         room = malloc(sizeof(Room)*(roomCount)); //gives size of array based off of how may rooms will be made
-        int count  = -1;
+	int count = -1;
         room = roomMaker(lineB, sizeof(lineB), lineP, room, count);
-        int numMake = 5;
+        int numMake = 10;
 
         Room *dungeonRoom;
         dungeonRoom = malloc(sizeof(Room)*numMake);//gives size of array based off of how many rooms are wanted
@@ -250,7 +264,7 @@ int main(){
 	strcpy(enemy[0].odds[2],"r");
 	strcpy(enemy[0].odds[3],"p");
 
-	strcpy(enemy[0].intro,"oh! Bob is there\nhi Bob! \nyou're gonna have to kill Bob you evil evil person\n\n");
+	strcpy(enemy[0].intro,"Oh! Bob is there\nHi Bob! \nYou're gonna have to kill Bob you evil evil person\n\n");
 
 
 	strcpy(enemy[1].name,"THE EVIL SLIME OF BOMBASTIC PROPORTIONS");
@@ -260,7 +274,7 @@ int main(){
         strcpy(enemy[1].odds[2],"r");
         strcpy(enemy[1].odds[3],"r");
 
-        strcpy(enemy[1].intro,"you look at your feet\nits not a bird...\nits not a plane...\n\nIT'S THE EVIL SLIME OF BOMBASTIC PROPORTIONS!!!\nthis one is evil so you dont have to feel bad killing it\n\n");
+        strcpy(enemy[1].intro,"You look at your feet\nIt's not a bird...\nIt's not a plane...\n\nIT'S THE EVIL SLIME OF BOMBASTIC PROPORTIONS!!!\nThis one is evil so you dont have to feel bad killing it\n\n");
 
 	strcpy(enemy[2].name,"Even Steven");
 
@@ -269,7 +283,7 @@ int main(){
         strcpy(enemy[2].odds[2],"p");
         strcpy(enemy[2].odds[3],"r");
 
-        strcpy(enemy[2].intro,"oh heyy Even Steven what up bud..\nok so I dont even know how he got here\nhe just kind of showed up\n...\njust fight him and get this over with\n\n");
+        strcpy(enemy[2].intro,"Oh heyy Even Steven what up bud..\nOk so I dont even know how he got here\nHe just kind of showed up\n...\nJust fight him and get this over with\n\n");
 
 	strcpy(enemy[3].name,"A Goat");
 
@@ -278,22 +292,29 @@ int main(){
         strcpy(enemy[3].odds[2],"s");
         strcpy(enemy[3].odds[3],"s");
 
-        strcpy(enemy[3].intro,"BAHHHHH!!n\baaaaaaaaaaaaaaahhhhhhhhhHHHHHHHHHhhhhh\n...\nBAH!\n\n");
+        strcpy(enemy[3].intro,"BAHHHHH!!\nbaaaaaaaaaaaaaaahhhhhhhhhHHHHHHHHHhhhhh\n...\nBAH!\n\n");
 
 	strcpy(enemy[4].name,"Three Rats in a Trenchcoat");
 
         strcpy(enemy[4].odds[0],"p");//make code that reads the text
         strcpy(enemy[4].odds[1],"p");
-        strcpy(enemy[4].odds[2],"s");
+        strcpy(enemy[4].odds[2],"r");
         strcpy(enemy[4].odds[3],"p");
 
-        strcpy(enemy[4].intro,"You see a man hunched over you\noh wait a minute\nITS THREE RATS IN A TRENCHCOAT\n\nisnt that so cool and inovative\nI trained them myself\n\n");
+        strcpy(enemy[4].intro,"You see a man hunched over you\nOh wait a minute\nITS THREE RATS IN A TRENCHCOAT\n\nIsn't that so cool and inovative\nI trained them myself\n\n");
 
-	
-	
-	scene(dungeonRoom,numMake,enemy,enemyCount);
 		
-	//need to make a free enemy one
+	FILE *scoreBoard = fopen("score.txt","w");
+	fprintf(scoreBoard,"Hero's Journey:\n");
+	scene(dungeonRoom,numMake,enemy,enemyCount,scoreBoard);
+	fclose(scoreBoard);
+	printf("\n");
+	FILE *scoreBoard2 = fopen("score.txt","r");
+	char scoreBuffer[50];
+	printScore(scoreBoard2,scoreBuffer,sizeof(scoreBuffer));
+	fclose(scoreBoard);
+
+	free(enemy);
         free(dungeonRoom); //clears up all space
         free(room);
 

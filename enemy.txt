@@ -34,7 +34,7 @@ Enemy Name:Three Rats in a Trenchcoat
 Enemy Intro:You see a man hunched over you\noh wait a minute\nITS THREE RATS IN A TRENCHCOAT\n\nisnt that so cool and inovative\nI trained them myself
 1:p
 2:p
-3:s
+3:r
 4:p
 win:s
 
